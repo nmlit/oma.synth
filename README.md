@@ -95,8 +95,8 @@ Från version 1.1.0 stoppas även [oma.jul](https://github.com/nmlit/oma.jul)
 (`oma-jul.service`) när oma.synth startar, och tvärtom. Bara en av oma.metal,
 oma.synth och oma.jul spelar alltså åt gången.
 
-## oma.trance (1.2.0)
+## oma.vibez (1.2.1)
 
-Från version 1.2.0 stoppas även [oma.trance](https://github.com/nmlit/oma.trance)
-(`oma-trance.service`) när oma.synth startar, och tvärtom. Bara en av oma.metal,
-oma.synth, oma.jul och oma.trance spelar alltså åt gången.
+Från version 1.2.1 stoppas även [oma.vibez](https://github.com/nmlit/oma.vibez)
+(`oma-vibez.service`) när oma.synth startar, och tvärtom. Bara en av oma.metal,
+oma.synth, oma.jul och oma.vibez spelar alltså åt gången.
