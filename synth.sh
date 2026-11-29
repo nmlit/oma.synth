@@ -7,8 +7,6 @@ set -euo pipefail
 
 URL="${OMA_SYNTH_URL:-https://stream.synthwaveradio.eu/listen/synthwaveradio.eu/radio.mp3}"
 UNIT="oma-synth"
-# Andra oma-radioplugin som stoppas när den här startar (bara en ström åt gången).
-SIBLINGS=(oma-metal oma-jul oma-vibez)
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/oma.synth"
 PID_FILE="$STATE_DIR/pid"
 NOW_FILE="$STATE_DIR/nowplaying"
@@ -48,10 +46,6 @@ sync_state() {
 start() {
   active && { sync_state; return; }
   player_cmd
-  local u
-  for u in "${SIBLINGS[@]}"; do
-    systemctl --user stop "$u.service" >/dev/null 2>&1 || true
-  done
   systemctl --user reset-failed "$UNIT.service" >/dev/null 2>&1 || true
   systemd-run --user --quiet --collect --unit="$UNIT" \
     --description="oma.synth stream" \
